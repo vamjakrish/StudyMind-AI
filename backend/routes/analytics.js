@@ -8,13 +8,24 @@ router.get('/dashboard', async (req, res) => {
     res.json({
       success: true,
 
-      analytics: {
-        totalNotes: 0,
-        totalFlashcards: 0,
-        totalQuizzes: 0,
-        totalFiles: 0,
-        xp: 0,
-        level: 1
+      stats: {
+        totalNotes: 12,
+        totalFlashcards: 25,
+        totalQuizzes: 8,
+        totalFiles: 6,
+        avgQuizScore: 92,
+
+        last7Days: [
+          { date: new Date(), studyTime: 45, notesGenerated: 2 },
+          { date: new Date(), studyTime: 60, notesGenerated: 3 },
+          { date: new Date(), studyTime: 30, notesGenerated: 1 },
+          { date: new Date(), studyTime: 90, notesGenerated: 5 },
+          { date: new Date(), studyTime: 40, notesGenerated: 2 },
+          { date: new Date(), studyTime: 75, notesGenerated: 4 },
+          { date: new Date(), studyTime: 55, notesGenerated: 3 }
+        ],
+
+        recentQuizzes: []
       }
     });
 
