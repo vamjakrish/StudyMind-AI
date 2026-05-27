@@ -75,7 +75,9 @@ export const quizAPI = {
 };
 
 export const analyticsAPI = {
-  getDashboard: () => api.get('/analytics/dashboard'),
+  getDashboard: () =>
+    api.get(`/analytics/dashboard?t=${Date.now()}`),
+
   track: (data) => api.post('/analytics/track', data),
 };
 
